@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Trainer | Digital Marketing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="container">
+                <div class="welcome-content">
+                    <h1>Master Your <span class="gradient-text">Digital Marketing</span> Interview</h1>
+                    <p>Simulate real job interviews with our AI-powered voice assistant. Practice SEO, PPC, Content Marketing, and more.</p>
+                    <button id="start-btn" class="primary-btn">Start Interview</button>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">🎙️</div>
+                        <h3>Voice Interaction</h3>
+                        <p>Practice speaking in English with our AI interviewer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📈</div>
+                        <h3>Adaptive Logic</h3>
+                        <p>Questions adjust based on your performance level.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📊</div>
+                        <h3>Detailed Feedback</h3>
+                        <p>Get a comprehensive report with scores and suggestions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Screen -->
+        <section id="interview-screen" class="screen">
+            <div class="container">
+                <div class="interview-header">
+                    <div class="session-info">
+                        <span id="question-counter">Question 1 of 10</span>
+                        <div class="timer" id="timer">00:00</div>
+                    </div>
+                    <button id="exit-btn" class="secondary-btn">Exit Session</button>
+                </div>
+
+                <div class="interview-main">
+                    <div class="ai-avatar-container">
+                        <div class="ai-avatar" id="ai-avatar">
+                            <div class="pulse"></div>
+                            <div class="inner-circle"></div>
+                        </div>
+                        <p id="ai-status">AI is listening...</p>
+                    </div>
+
+                    <div class="question-display glass">
+                        <p id="current-question">Hello! I'm your AI interviewer. Are you ready to begin your digital marketing interview?</p>
+                    </div>
+
+                    <div class="transcript-container glass">
+                        <h3>Transcript</h3>
+                        <div id="transcript-content">
+                            <!-- Messages will appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-controls">
+                    <div class="voice-controls">
+                        <button id="record-btn" class="record-btn">
+                            <span class="mic-icon">🎤</span>
+                        </button>
+                        <p class="control-hint">Click to start speaking</p>
+                    </div>
+                    <div class="input-fallback">
+                        <input type="text" id="text-answer" placeholder="Or type your answer here...">
+                        <button id="submit-answer" class="small-btn">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Screen -->
+        <section id="report-screen" class="screen">
+            <div class="container">
+                <div class="report-header">
+                    <h1>Interview <span class="gradient-text">Performance Report</span></h1>
+                    <button id="download-report" class="secondary-btn">Download PDF</button>
+                </div>
+
+                <div class="report-summary-grid">
+                    <div class="score-card glass">
+                        <div class="circular-progress" id="overall-score-progress">
+                            <span id="overall-score-text">0%</span>
+                        </div>
+                        <h3>Overall Score</h3>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-item glass">
+                            <span class="metric-label">Knowledge</span>
+                            <div class="progress-bar"><div id="knowledge-bar" style="width: 0%"></div></div>
+                            <span id="knowledge-score">0/10</span>
+                        </div>
+                        <div class="metric-item glass">
+                            <span class="metric-label">Communication</span>
+                            <div class="progress-bar"><div id="comm-bar" style="width: 0%"></div></div>
+                            <span id="comm-score">0/10</span>
+                        </div>
+                        <div class="metric-item glass">
+                            <span class="metric-label">Confidence</span>
+                            <div class="progress-bar"><div id="confidence-bar" style="width: 0%"></div></div>
+                            <span id="confidence-score">0/10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-details">
+                    <div class="feedback-section glass">
+                        <h2>Strengths</h2>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="feedback-section glass">
+                        <h2>Areas for Improvement</h2>
+                        <ul id="weaknesses-list"></ul>
+                    </div>
+                </div>
+
+                <div class="q-a-section glass">
+                    <h2>Detailed Q&A Performance</h2>
+                    <div id="qa-results-container">
+                        <!-- Q&A results will be dynamic -->
+                    </div>
+                </div>
+
+                <div class="report-actions">
+                    <button id="restart-btn" class="primary-btn">Practice Again</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- UI Feedback elements -->
+    <div id="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
